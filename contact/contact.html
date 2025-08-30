@@ -23,29 +23,30 @@
 <main class="container">
   <section class="card">
     <h2>Contact Me</h2>
-    <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
-      <!-- required: your Web3Forms access key -->
-      <input type="hidden" name="access_key" value="0a5d4ad1-8155-4d21-86b9-b880b8426178">
+
+    <!-- No attachments, no enctype -->
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Web3Forms access key -->
+      <input type="hidden" name="access_key" value="0a5d4ad1-8155-4d21-86b9-b880b8426178" />
 
       <label for="name">Name *</label>
-      <input type="text" id="name" name="name" required placeholder="Your name">
+      <input type="text" id="name" name="name" required placeholder="Your name" />
 
       <label for="email">Email *</label>
-      <input type="email" id="email" name="email" required placeholder="you@example.com">
+      <input type="email" id="email" name="email" required placeholder="you@example.com" />
 
       <label for="phone">Phone (optional)</label>
-      <input type="tel" id="phone" name="phone" placeholder="+420 123 456 789">
+      <input type="tel" id="phone" name="phone" placeholder="+420 123 456 789" />
 
       <label for="message">Message *</label>
       <textarea id="message" name="message" rows="5" required placeholder="Write your message…"></textarea>
 
-      <label for="files">Attachments (max 3 files - but I don't have paid version so it won't work 😉)</label>
-      <input type="file" id="files" name="files[]" multiple accept="image/*,.pdf,.doc,.docx,.txt">
-
       <div class="form-actions">
-        <button type="submit" class="btn-send">Send Message</button>
-        <button type="reset" class="btn-reset">Reset</button>
+        <button type="submit" class="btn-send" id="sendBtn">Send Message</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Reset</button>
       </div>
+
+      <div id="formStatus" class="status" aria-live="polite"></div>
     </form>
   </section>
 </main>
@@ -54,5 +55,7 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<script src="contact.js"></script>
 </body>
 </html>
+
