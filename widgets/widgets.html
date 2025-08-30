@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard • Widgets</title>
+  <link rel="stylesheet" href="../shared/base.css"/>
+  <link rel="stylesheet" href="widgets.css"/>
+</head>
+<body>
+  <!-- Same header style as other pages (hard-coded) -->
+  <header class="site-header">
+    <div class="brand">My Dashboard</div>
+    <nav class="site-nav">
+      <a href="../home/home.html"   data-nav="home">Home</a>
+      <a href="../widgets/widgets.html" data-nav="widgets">Widgets</a>
+      <a href="../weather/weather.html" data-nav="weather">Weather</a>
+      <a href="../tasks/tasks.html" data-nav="tasks">Tasks</a>
+      <a href="../notes/notes.html" data-nav="notes">Notes</a>
+    <a href="../contact/contact.html" data-nav="contact">Contact📱📧</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Widgets 🛠️</h2>
+      <p class="muted small">Nine tiny everyday tools — quick, simple, and persistent via localStorage.</p>
+      <div id="grid" class="widgets-grid">
+        <!-- 1. Drinking tracker -->
+        <article class="tile" id="w-water">
+          <header><h3>💧 Water - your personal drinking tracker</h3></header>
+          <div class="water-wrap">
+            <div class="glass">
+              <div class="fill" id="water-fill"></div>
+            </div>
+            <div class="water-controls">
+              <label class="small">Goal (+1 glass = 350ml)
+                <input id="water-goal" type="number" min="1" max="20" value="8">
+              </label>
+              <div class="row">
+                <button id="water-add" class="btn">+1</button>
+                <button id="water-reset" class="btn btn-secondary">Reset</button>
+              </div>
+              <div class="muted small" id="water-status">0 / 8</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Journal -->
+        <article class="tile" id="w-journal">
+          <header><h3>📓 Journal</h3></header>
+          <label class="small">Today</label>
+          <textarea id="journal-text" placeholder="Write whatever you want…"></textarea>
+          <div class="row">
+            <button id="journal-save" class="btn">Save</button>
+            <button id="journal-clear" class="btn btn-secondary">Clear</button>
+          </div>
+          <div class="muted tiny" id="journal-status"></div>
+        </article>
+
+        <!-- 3. Simple streaks -->
+        <article class="tile" id="w-streaks">
+          <header><h3>🔥 Streaks - one per day 🔥</h3></header>
+          <div class="row">
+            <input id="streak-name" type="text" placeholder="New streak name…">
+            <button id="streak-add" class="btn">Add</button>
+          </div>
+          <ul id="streak-list" class="list small"></ul>
+        </article>
+
+        <!-- 4. Workout counters -->
+        <article class="tile" id="w-workout">
+          <header><h3>🏋️ Workouts</h3></header>
+          <div class="row wrap">
+            <button data-type="push" class="btn">Push</button>
+            <button data-type="pull" class="btn">Pull</button>
+            <button data-type="legs" class="btn">Legs</button>
+            <button data-type="other" class="btn btn-secondary">Other</button>
+          </div>
+          <div id="workout-stats" class="muted small"></div>
+          <div class="week">
+            <div class="muted tiny">This week:</div>
+            <div id="workout-week" class="week-grid"></div>
+            <div class="muted tiny">Track your workout long-term via Calendar</div>
+          </div>
+        </article>
+
+        <!-- 5. Favorite crypto -->
+        <article class="tile" id="w-crypto">
+          <header><h3>₿ Crypto  -  1 week graph span</h3></header>
+          <div class="row">
+            <select id="crypto-coin">
+              <option value="bitcoin">Bitcoin</option>
+              <option value="ethereum">Ethereum</option>
+              <option value="solana">Solana</option>
+            </select>
+            <button id="crypto-refresh" class="btn">Refresh</button>
+          </div>
+          <div class="row spread">
+            <div id="crypto-price" class="big"></div>
+            <div id="crypto-change" class="small"></div>
+          </div>
+          <canvas id="crypto-chart" width="260" height="80" aria-label="Last 24h sparkline"></canvas>
+          <div class="muted tiny">Source: CoinGecko</div>
+        </article>
+
+        <!-- 6. Focus timer -->
+        <article class="tile" id="w-timer">
+          <header><h3>⏱️ Focus time POMODORO helper</h3></header>
+          <div class="row">
+            <input id="timer-mins" type="number" min="1" max="180" value="25">
+            <span class="muted small">min</span>
+          </div>
+          <div id="timer-display" class="big">25:00</div>
+          <div class="row">
+            <button id="timer-start" class="btn">Start</button>
+            <button id="timer-pause" class="btn btn-secondary">Pause</button>
+            <button id="timer-reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </article>
+
+        <!-- 7. Mini calendar (tasks due) -->
+        <article class="tile" id="w-calendar">
+          <header><h3>📅 Calendar</h3></header>
+          <div class="row spread">
+            <button id="cal-prev" class="btn btn-secondary">◀</button>
+            <div id="cal-title" class="small"></div>
+            <button id="cal-next" class="btn btn-secondary">▶</button>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+          <div class="muted tiny">Dot shows tasks assigned to the date (from Tasks).</div>
+          <div class="muted tiny">Coloured day fields represent your workouts.</div>
+        </article>
+
+        <!-- 8. Plant watering -->
+        <article class="tile" id="w-plant">
+          <header><h3>🪴 Water Plant</h3></header>
+            <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+          <div class="row">
+            <label class="small">Every
+              <input id="plant-every" type="number" min="1" max="30" value="3">
+            days</label>
+          </div>
+            <div class="plant" id="plant-viz">
+            <dotlottie-wc
+                id="plant-lottie"
+                src="https://lottie.host/bf0d622d-4a68-4b4b-acde-c0388edbfb0b/4zwpT0XUk4.lottie"
+                style="width: 240px; height: 240px"
+                speed="1"
+                autoplay
+                loop
+            ></dotlottie-wc>
+            </div>
+          <div id="plant-next" class="small"></div>
+          <div class="row">
+            <button id="plant-watered" class="btn">Watered</button>
+            <button id="plant-reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </article>
+
+        <!-- 9. Sunrise / Sunset -->
+        <article class="tile" id="w-sun">
+          <header><h3>🌞 Sun Times</h3></header>
+          <div class="row">
+            <input id="sun-city" type="text" placeholder="City (e.g., Prague)"/>
+            <button id="sun-fetch" class="btn">Get</button>
+          </div>
+          <div id="sun-times" class="small muted">—</div>
+          <div class="sky">
+            <div class="horizon"></div>
+            <div id="sun-orb" class="sun"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> Personal Dashboard</footer>
+
+  <!-- Reuse shared tools -->
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/linker.js"></script>
+  <!-- Use the same OpenWeather key for sunrise/sunset -->
+  <script src="../weather/config.js"></script>
+  <script src="widgets.js"></script>
+</body>
+</html>

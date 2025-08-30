@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weather • Personal Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="weather.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">My Dashboard</div>
+  <nav class="site-nav">
+    <a href="../home/home.html" data-nav="home">Home</a>
+    <a href="../widgets/widgets.html" data-nav="widgets">Widgets</a>
+    <a href="../weather/weather.html" data-nav="weather">Weather</a>
+    <a href="../tasks/tasks.html" data-nav="tasks">Tasks</a>
+    <a href="../notes/notes.html" data-nav="notes">Notes</a>
+    <a href="../contact/contact.html" data-nav="contact">Contact📱📧</a>
+  </nav>
+</header>
+
+  <main>
+    <div class="container">
+    <section class="card">
+      <h2>Weather</h2>
+
+      <!-- Controls -->
+      <form id="weather-form" class="weather-controls" autocomplete="off">
+        <label class="sr-only" for="city">City</label>
+        <input id="city" name="city" type="text" inputmode="search" placeholder="Search city (e.g., Prague)" />
+
+        <button type="submit" id="search-btn" class="btn">Search</button>
+        <button type="button" id="loc-btn" class="btn btn-secondary">Use my location</button>
+
+        <label class="units-switch">
+          <input type="checkbox" id="units-toggle" />
+          <span>°C / °F</span>
+        </label>
+
+        <label class="remember">
+          <input type="checkbox" id="remember-city" />
+          <span>Remember city</span>
+        </label>
+      </form>
+
+      <!-- Status -->
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <!-- Results -->
+      <div id="results" class="results hidden">
+        <div class="current card subtle">
+          <div class="current-top">
+            <div>
+              <h3 id="place"></h3>
+              <p class="muted" id="updated"></p>
+            </div>
+            <div class="temp-wrap">
+              <img id="current-icon" alt="" />
+              <div>
+                <div id="temp" class="temp"></div>
+                <div id="desc" class="desc muted"></div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="details">
+            <div><dt>Feels like</dt><dd id="feels"></dd></div>
+            <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+            <div><dt>Wind</dt><dd id="wind"></dd></div>
+            <div><dt>Sunrise🌅</dt><dd id="sunrise"></dd></div>
+            <div><dt>Sunset🌇</dt><dd id="sunset"></dd></div>
+            <div><dt>Clouds</dt><dd id="clouds"></dd></div>
+          </dl>
+        </div>
+
+        <div class="forecast card subtle">
+          <h3>5‑Day Forecast</h3>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">© <span id="year"></span> Personal Dashboard</footer>
+
+  <!-- Config: copy config.js -> config.js with API key -->
+  <script src="config.js"></script>
+  <script src="../shared/active-nav.js"></script>
+  <script src="weather.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* shared notion like styling for notes and tasks */
+/* Notion‑lite shared UI — scoped to .nl container so it doesn’t touch header/footer */
+/*Notion-like cards, inline controls, tags, pill buttons, subtle drag affordance (future-proof for DnD). */
+
+
+.nl { --card: #11151a; --muted: #9aa4b2; --border: #222a33; --accent: #3b82f6; }
+
+.nl .toolbar { display:flex; gap:.5rem; align-items:center; margin:0 0 1rem; flex-wrap:wrap }
+.nl .toolbar input[type="search"]{ flex:1 1 220px; padding:.6rem .8rem; border:1px solid var(--border); background:#0b0f14; color:#e5e7eb; border-radius:.6rem }
+
+.nl .btn{ padding:.5rem .75rem; border:1px solid var(--border); background:#0b0f14; color:#e5e7eb; border-radius:.6rem; cursor:pointer }
+.nl .btn:hover{ border-color:#2f3843 }
+
+.nl .card{ background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1rem; margin:.75rem 0; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.2) }
+.nl .card:hover{ border-color:#2b3440 }
+.nl .card .title{ font-weight:600; margin:0 0 .35rem; }
+.nl .card .meta{ font-size:.85rem; color:var(--muted); display:flex; gap:.75rem; flex-wrap:wrap }
+
+.nl .tags{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem }
+.nl .tag{ font-size:.75rem; padding:.2rem .5rem; border:1px solid var(--border); border-radius:999px; color:#cbd5e1 }
+
+/* editor */
+.nl .editor{ width:100%; background:#0b0f14; color:#e5e7eb; border:1px dashed var(--border); border-radius:.6rem; padding:.75rem; min-height:72px }
+
+/* linkified content */
+.nl a.mention{ text-decoration:none; border-bottom:1px dashed #2e466a; color:#cfe1ff }
+.nl a.mention:hover{ background:#0f1722 }
+
+/* status pills for tasks */
+.nl .pill{ font-size:.75rem; padding:.15rem .5rem; border-radius:999px; border:1px solid var(--border); }
+.nl .pill.done{ background:#0b1a12; color:#86efac; border-color:#1f3b2b }
+.nl .pill.open{ background:#1a1420; color:#d8b4fe; border-color:#39254a }
+
+/* highlight target item when arriving via cross‑page jump */
+.nl .highlight{ outline:2px solid var(--accent); box-shadow:0 0 0 4px rgba(59,130,246,.15) }
+
+/* tiny controls row */
+.nl .controls{ display:flex; gap:.4rem; position:absolute; top:.5rem; right:.5rem }
+.nl .icon-btn{ width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--border); border-radius:.5rem; background:#0b0f14; color:#9fb3c8; cursor:pointer }
+.nl .icon-btn:hover{ color:#e5e7eb; border-color:#314153 }
+
+/* compact grid for future Kanban (kept simple for now) */
+.nl .grid{ display:grid; grid-template-columns:1fr; gap:.75rem }
+@media (min-width: 900px){ .nl .grid{ grid-template-columns:1fr 1fr } }
+
+
+
+
+/* ----experimental notion vanilla js part----
+/* --- Kanban board (Tasks) --- */
+.nl .kanban{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1rem;
+}
+.nl .column{
+  background:#0b0f14;
+  border:1px solid var(--border);
+  border-radius:1rem;
+  padding:.75rem;
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  min-height:220px;
+}
+
+/* column colour styling */
+/* Pastel Kanban column themes */
+
+/* .nl .column[data-status="open"] {
+  background: rgba(96,165,250,0.08);   /* pastel blue tint */
+  /* border: 1px solid rgba(96,165,250,0.25); */
+/* } */
+
+.nl .column[data-status="open"] {
+  background: rgba(216, 180, 254, 0.08);   /* pastel purple tint */
+  border: 1px solid rgba(216, 180, 254, 0.25);
+}
+
+
+.nl .column[data-status="progress"] {
+  background: rgba(253,224,71,0.10);   /* pastel yellow tint */
+  border: 1px solid rgba(253,224,71,0.25);
+}
+.nl .column[data-status="done"] {
+  background: rgba(134,239,172,0.10);  /* pastel green tint */
+  border: 1px solid rgba(134,239,172,0.25);
+}
+
+/* keep cards clear & readable */
+.nl .column .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+
+
+.nl .column h3{
+  margin:0 0 .5rem;
+  font-size:1rem;
+  color:#ffffff; font-weight:600; letter-spacing:-.0.3px; /* bright white for better readability */
+}
+.nl .card[draggable="true"]{ cursor:grab }
+.nl .card.dragging{ opacity:.55 }
+.nl .column.drag-over{
+  outline:2px dashed var(--accent);
+  box-shadow:0 0 0 4px rgba(59,130,246,.12) inset;
+  transition:outline .12s ease;
+}
+
+/* subtle drag handle animations for cards */
+
+.nl .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 8px rgba(96,165,250,.25);
+  transition: all .2s ease;
+}
+
+.nl .column.drag-over {
+  box-shadow: inset 0 0 10px rgba(96,165,250,.25);
+}
+
+
+/* --- Task card action gear + pop menu --- */
+.nl .card {
+  position: relative; /* anchor for gear/menu */
+}
+
+/* gear button ⚙️ */
+
+.nl .gear-btn {
+  position: absolute;
+  bottom: .5rem;
+  right: .5rem;
+  width: 25px;         /* slightly larger box */
+  height: 25px;
+  display: flex;       /* use flexbox to center emoji */
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;   /* size of the gear emoji */
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: rgba(11,15,20,.6);
+  backdrop-filter: blur(3.1px);
+  -webkit-backdrop-filter: blur(3.1px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #9fb3c8;
+  cursor: pointer;
+  z-index: 2;
+}
+.nl .gear-btn:hover {
+  color: #e5e7eb;
+  border-color: #314153;
+}
+
+/* menu panel */
+.nl .card .action-menu{
+  position:absolute; bottom:2.2rem; right:.5rem;
+  background:#0b0f14;
+  border:1px solid var(--border);
+  border-radius:.6rem;
+  padding:.4rem;
+  display:none;
+  gap:.4rem;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  z-index:3;
+}
+.nl .card .action-menu.open{ display:flex }
+
+/* make the little buttons comfy inside the menu */
+.nl .action-menu .icon-btn{
+  width:auto; height:auto;
+  padding:.35rem .55rem;
+  font-size:.95rem;
+}
+
+
+
+
+/* Neon mention variants + brighter hover it might fuck the previous css styling */
+.nl a.mention{
+  text-decoration:none; border:0; padding:.1rem .45rem; border-radius:.6rem;
+  background:#0f1722; color:#cfe1ff; box-shadow:0 0 0 1px #2e466a;
+}
+.nl a.mention:hover{ filter:brightness(1.08) }
+
+.nl a.mention.color-yellow{
+  background:#fef08a; color:#1f2937; box-shadow:0 0 10px #fde047aa, 0 0 0 1px #facc15;
+}
+.nl a.mention.color-pink{
+  background:#fca5a5; color:#1f2937; box-shadow:0 0 10px #fb7185aa, 0 0 0 1px #f43f5e;
+}
+.nl a.mention.color-blue{
+  background:#93c5fd; color:#0b1222; box-shadow:0 0 10px #60a5faaa, 0 0 0 1px #3b82f6;
+}
+.nl a.mention.color-green{
+  background:#86efac; color:#05291a; box-shadow:0 0 10px #34d399aa, 0 0 0 1px #22c55e;
+}
+.nl a.mention.color-yellow:hover{ box-shadow:0 0 16px #fde047, 0 0 4px #facc15 }
+.nl a.mention.color-pink:hover{   box-shadow:0 0 16px #fb7185, 0 0 4px #f43f5e }
+.nl a.mention.color-blue:hover{   box-shadow:0 0 16px #60a5fa, 0 0 4px #3b82f6 }
+.nl a.mention.color-green:hover{  box-shadow:0 0 16px #34d399, 0 0 4px #22c55e }
+
+/* Tiny pop-up menu (gear / palette) */
+.nl .pop-menu{
+  position: fixed; z-index:1000; display:flex; flex-direction:column; gap:4px;
+  padding:.45rem; background:#0b0f14; border:1px solid #2d3742; border-radius:.6rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.nl .pop-menu.hidden{ display:none }
+.nl .menu-btn{
+  appearance:none; border:1px solid var(--border); border-radius:.45rem;
+  padding:.35rem .55rem; background:#101622; color:#e5e7eb; cursor:pointer; text-align:left;
+}
+.nl .menu-btn:hover{ border-color:#2f3843 }
+
+/* Palette swatches */
+.nl .swatches{ display:flex; gap:.4rem }
+.nl .swatch{ width:26px; height:26px; border-radius:6px; border:1px solid rgba(255,255,255,.25); cursor:pointer }
+.nl .swatch.yellow{ background:#fef08a; box-shadow:0 0 10px #fde047aa }
+.nl .swatch.pink  { background:#fca5a5; box-shadow:0 0 10px #fb7185aa }
+.nl .swatch.blue  { background:#93c5fd; box-shadow:0 0 10px #60a5faaa }
+.nl .swatch.green { background:#86efac; box-shadow:0 0 10px #34d399aa }
+
+
+
+
+
+
+
+
+/* Make toolbars a positioning context */
+.nl .editbar { position: relative; }
+
+/* Local pop menus should be absolute, not fixed */
+.nl .pop-menu { position: absolute; z-index: 1000; }
+
+/* Palette menu (notes/tasks editor) */
+/* .nl .palette { position: absolute; z-index: 1000; } */
+/* Make palette a horizontal row next to the button */
+.nl .palette{ display:flex; align-items:center; gap:.4rem }
+
+/* Task card action menu (gear) */
+.nl .action-menu{
+  position: absolute;
+  right: .55rem;
+  bottom: 2.4rem;
+  display: none;
+  gap: .4rem;
+  padding: .45rem;
+  background: #0b0f14;
+  border: 1px solid #2d3742;
+  border-radius: .6rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.nl .action-menu.open{ display: flex; }
+
+

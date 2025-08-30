@@ -1,0 +1,278 @@
+/* Uses your shared/base.css variables */
+
+html, body {
+  height: auto;                /* allow full stretch */
+  min-height: 100%;            /* always at least screen tall */
+  background: linear-gradient(180deg,#0b1222,#0f172a) fixed; 
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* makes it fill even on scroll */
+}
+
+
+
+.widgets-grid{
+  display:grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:12px;
+}
+.tile{
+  background:#0B1215;
+  border:1px solid #263349;
+  border-radius: var(--radius);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:220px;
+  position:relative;
+}
+.tile header h3{font-size:1rem}
+.row{display:flex; gap:8px; align-items:center}
+.row.wrap{flex-wrap:wrap}
+.row.spread{justify-content:space-between; align-items:center}
+
+.list{list-style:none; display:grid; gap:6px}
+.list li{
+  background:#0b1222; border:1px solid #22304d; border-radius:8px;
+  padding:6px 8px; display:flex; align-items:center; justify-content:space-between;
+}
+
+/* Buttons and inputs align with theme */
+.btn{
+  appearance:none; cursor:pointer;
+  border:1px solid #22304d; border-radius:10px;
+  padding:8px 12px; font-weight:700;
+  background:var(--accent); color:#081425;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+  opacity:.95; transition:transform .15s, opacity .15s;
+}
+.btn:hover{opacity:1; transform:translateY(-1px)}
+.btn-secondary{background:#1f2937; color:var(--text)}
+
+input[type="text"], input[type="number"], select, textarea{
+  width:100%; background:#0b1222; color:var(--text);
+  border:1px solid #22304d; border-radius:10px; padding:8px 10px; outline:none;
+}
+textarea{min-height:86px; resize:vertical}
+.big{font-size:1.6rem; font-weight:800}
+
+/* 1. Water glass */
+.water-wrap{display:grid; grid-template-columns: 80px 1fr; gap:10px; align-items:center}
+.glass{
+  width:70px; height:120px; border:2px solid #2b3a55; border-radius:10px;
+  position:relative; overflow:hidden; background:rgba(96,165,250,.06);
+}
+.fill{
+  position:absolute; left:0; bottom:0; width:100%; height:0%;
+  background:linear-gradient(180deg, rgba(96,165,250,.9), rgba(37,99,235,.9));
+  transition: height .35s ease;
+}
+
+
+/* Streak counter */
+/* Streak timers */
+#w-streaks .timer{ margin-right:8px; font-variant-numeric: tabular-nums; }
+#w-streaks .timer.ready{ color:#86efac; }  /* green */
+#w-streaks .timer.wait { color:#facc15; }  /* amber */
+
+
+
+/* 4. Workout week */
+.week-grid{
+  display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; margin-top:6px;
+}
+.week-grid .day{
+  text-align:center; padding:6px 0; border:1px solid #22304d; border-radius:8px;
+  background:#0b1222; font-size:.8rem; opacity:.85;
+}
+.week-grid .day.done{ background:#0f1d15; border-color:#1f3b2b; color:#86efac; opacity:1 }
+
+
+/* Workout stats as readable pills */
+#w-workout .stats{ display:flex; gap:8px; flex-wrap:wrap; }
+#w-workout .stat{
+  font-size:.8rem; padding:2px 10px; border-radius:999px; border:1px solid; user-select:none;
+}
+#w-workout .stat-total{ background:rgba(148,163,184,.12); border-color:rgba(148,163,184,.3); }
+#w-workout .stat-push { background:rgba(244,63,94,.12);  border-color:rgba(244,63,94,.35);  } /* red-ish */
+#w-workout .stat-pull { background:rgba(59,130,246,.12); border-color:rgba(59,130,246,.35); } /* blue */
+#w-workout .stat-legs { background:rgba(34,197,94,.12);  border-color:rgba(34,197,94,.35);  } /* green */
+#w-workout .stat-other{ background:rgba(234,179,8,.12);  border-color:rgba(234,179,8,.35);  } /* amber */
+
+/* Calendar: lightly green if workout logged that day */
+.cal-grid .cell.workout{
+  background: rgba(134,239,172,.10);
+  border-color: rgba(34,197,94,.30);
+}
+
+
+/* 5. Crypto */
+#crypto-chart{ width:100%; height:80px; border:1px solid #22304d; border-radius:8px; background:#37b64c }
+
+/* 6. Timer */
+#timer-display{ text-align:center; margin:8px 0 }
+/* Focus timer — softer yellow glow */
+#w-timer #timer-display{
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: 1;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: #fa3715; /* amber/yellow #FACC15 */
+  text-shadow:
+    0 0 3px rgba(250, 204, 21, .55),
+    0 0 8px rgba(250, 204, 21, .35);
+}
+
+#w-timer #timer-display.running{
+  animation: pulseGlow 1.0s ease-in-out infinite;
+}
+
+@keyframes pulseGlow{
+  0%,100%{
+    text-shadow:
+      0 0 4px rgba(250, 204, 21, .6),
+      0 0 10px rgba(250, 204, 21, .4);
+  }
+  50%{
+    text-shadow:
+      0 0 6px rgba(250, 204, 21, .75),
+      0 0 14px rgba(250, 204, 21, .55);
+  }
+}
+
+
+/* 7. Calendar */
+.cal-grid{
+  display:grid; gap:6px; margin-top:6px;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal-grid .cell{
+  background:#0b1222; border:1px solid #22304d; border-radius:8px; padding:8px 6px;
+  min-height:44px; display:grid; gap:4px; place-items:center;
+}
+.cal-grid .cell .dot{
+  width:6px; height:6px; border-radius:50%; background:#60a5fa; display:inline-block;
+}
+.cal-grid .head{background:#0f172a; border:none; font-weight:700}
+
+
+
+
+
+
+
+/* 8. Plant */
+.plant{ display:grid; place-items:center; height:78px }
+/* .pot{ font-size:2rem; transform-origin: bottom center; transition: transform .25s ease } */
+.pot.happy{ transform: translateY(-3px) scale(1.04) }
+
+/* Make the plant area an overlay stage for droplets */
+#plant-viz {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;     /* match the Lottie size */
+}
+
+/* Little celebration nudge on Watered */
+#plant-viz.happy {
+  transform: translateY(-3px) scale(1.04);
+  transition: transform .25s ease;
+}
+
+/* 💧 droplet animation */
+.drop {
+  position: absolute;
+  top: -24px;                 /* start above the stage */
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.4));
+  animation: drizzle 0.9s ease-in forwards;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes drizzle {
+  0%   { transform: translateY(0) scale(1);   opacity: .95; }
+  80%  { opacity: .95; }
+  100% { transform: translateY(240px) scale(1.1); opacity: 0; }
+}
+
+
+
+
+
+
+/* 9. Sun path */
+.sky{
+  position:relative; height:90px; border:1px solid #22304d; border-radius:10px;
+  background: linear-gradient(180deg,#0b1222,#0f172a);
+  overflow:hidden;
+}
+
+
+
+
+/* .horizon{ position:absolute; left:0; right:0; bottom:12px; height:2px; background:#22304d } */
+
+/* Sun horizon */
+.horizon{
+  position:absolute; left:0; right:0;
+  top:50%; transform: translateY(-50%);
+  height:2px; background:#22304d;
+}
+
+
+
+
+
+
+
+/* .sun{
+  position:absolute; width:20px; height:20px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #ffd76a, #ff9f1a);
+  box-shadow: 0 0 10px #ffdd80;
+  transform: translate(-10px,-10px);
+} */
+
+
+.sun{
+  position:absolute; width:20px; height:20px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #ffd76a, #ff9f1a);
+  box-shadow: 0 0 10px #ffdd80;
+  transform: translate(-10px,-10px);
+  transition: left .6s linear, top .6s linear, box-shadow .25s ease, filter .25s ease, opacity .25s ease;
+}
+
+/* Glow when crossing the horizon */
+.sun.glow{
+  box-shadow: 0 0 18px #ffd76a, 0 0 36px rgba(255,215,106,.45), 0 0 60px rgba(255,215,106,.25);
+  filter: brightness(1.15);
+}
+
+/* Dim when below horizon */
+.sun.dim{
+  background: radial-gradient(circle at 30% 30%, #c77f40, #7a4a12);
+  box-shadow: 0 0 6px rgba(255,180,90,.35);
+  opacity: .85;
+}
+
+/* Bigger Sun widget box (keeps width, adds vertical space) */
+#w-sun { min-height: 300px; }          /* make the tile taller */
+#w-sun .sky { height: 220px; }         /* more vertical room for the orbit */
+
+
+
+
+
+
+/* Responsive: stack on narrow screens */
+@media (max-width: 980px){
+  .widgets-grid{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px){
+  .widgets-grid{ grid-template-columns: 1fr; }
+        #w-sun .sky { height: 180px; }
+}

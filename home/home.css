@@ -1,0 +1,195 @@
+:root{
+  --bg:#0f172a;        /* slate-900 */
+  --panel:#111827;     /* gray-900 */
+  --text:#e5e7eb;      /* gray-200 */
+  --muted:#94a3b8;     /* slate-400 */
+  --accent:#60a5fa;    /* blue-400 */
+  --card:#1f2937;      /* gray-800 */
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+
+
+/* Greeting 🇺🇸 🦅 size */
+#greeting {
+  font-size: 2.5rem;   /* adjust as needed */
+  font-weight: 800;    /* bold for emphasis */
+  text-align: center;  /* keep it centered with your animation */
+  margin-bottom: 1rem; /* breathing room above clock */
+}
+
+
+
+
+/* body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+  background:linear-gradient(180deg,#0b1222, #0f172a);
+  color:var(--text);
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+} */
+
+
+
+
+
+.site-header{
+  background:var(--panel);
+  border-bottom:1px solid #0b1020;
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.site-header h1{font-size:1.1rem; letter-spacing:0.5px}
+
+.site-nav{display:flex; gap:12px; flex-wrap:wrap}
+.site-nav a{
+  color:var(--text); text-decoration:none; font-weight:600;
+  padding:8px 12px; border-radius:10px; opacity:.85;
+  transition:transform .15s ease, opacity .15s ease, background .15s ease;
+}
+.site-nav a:hover{opacity:1; transform:translateY(-1px); background:#0b1222}
+.site-nav a.active{background:var(--card); outline:1px solid #22304d}
+
+.container{
+  /* width:min(1100px,92%); */ /*width of the container per page */
+  width: min(1300px, 95%);
+  margin:28px auto 0;       /* top spacing only */
+  display:grid; gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid #263349;
+  border-radius:var(--radius);
+  padding:20px 18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  display: flex;
+  flex-direction: column; /* stack greeting, text, and animation */
+  align-items: center;    
+  justify-content: center;/* centers vertically if card has height */
+  text-align: center;
+}
+.muted{color:var(--muted)}
+
+.site-footer{
+  margin-top:auto; padding:18px 20px; text-align:center;
+  color:var(--muted); border-top:1px solid #0b1020; background:var(--panel);
+}
+
+
+/* small screens */
+@media (max-width:600px){
+  .site-header{flex-direction:column; align-items:flex-start; gap:10px}
+}
+
+/* Home page - specifics only */
+#clock {
+  font-size: 3rem;              /* size optional */
+  font-weight: bold;
+  text-align: center;
+  margin-top: 1rem;
+  color: #00ffcc;               /* glowing cyan (fits the dark theme) */
+  text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+  animation: pulse 5s infinite; /* breathing glow timing */
+}
+
+@keyframes pulse {
+  0%   { text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc; }
+  50%  { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff; }
+  100% { text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc; }
+}
+
+
+/* Toaster notifications - optional*/
+/* #welcome-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 1rem 2.5rem 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: default;
+  opacity: 0;
+  animation: slideUp 0.5s forwards;
+  z-index: 1000;
+} */
+
+/* Toaster — glassmorphism glass styling
+glass effect inspired by https://github.com/miketromba/css.glass */
+#welcome-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: rgba(255, 255, 255, 0);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(3.1px);
+  -webkit-backdrop-filter: blur(3.1px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  color: #fff;
+  padding: 1rem 2.5rem 1rem 1.5rem;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: default;
+  opacity: 0;
+  animation: slideUp 0.5s forwards;
+  z-index: 1000;
+}
+
+/* closing X button with lil container border around X */
+/* #toast-close {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  color: rgba(255,255,255,0.85);
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.04);
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+#toast-close:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* existing animation */
+/* @keyframes slideUp { 
+  from { transform: translate(-50%, 30px); opacity: 0; }
+  to   { transform: translate(-50%, 0);    opacity: 1; }
+}  */
+
+
+
+/* simpler X button without container */
+#toast-close { font-size: 1.4rem; font-weight: bold; cursor: pointer; 
+              margin-left: 1rem; color: #aaa; transition: color 0.2s ease; }
+#toast-close:hover { color: #fff; } 
+@keyframes slideUp { from { transform: translate(-50%, 30px); opacity: 0; } 
+to { transform: translate(-50%, 0); opacity: 1; } }
+
+
+
+/* mobile design responsiveness */
+@media (max-width: 600px) {
+  .container { gap: 14px; }
+  .card { padding: 16px 14px; }
+}

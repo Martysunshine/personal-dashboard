@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard • Notes</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="notes.css"/>
+  <link rel="stylesheet" href="../shared/ui.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">My Dashboard</div>
+  <nav class="site-nav">
+    <a href="../home/home.html" data-nav="home">Home</a>
+    <a href="../widgets/widgets.html" data-nav="widgets">Widgets</a>
+    <a href="../weather/weather.html" data-nav="weather">Weather</a>
+    <a href="../tasks/tasks.html" data-nav="tasks">Tasks</a>
+    <a href="../notes/notes.html" data-nav="notes">Notes</a>
+    <a href="../contact/contact.html" data-nav="contact">Contact📱📧</a>
+  </nav>
+</header>
+
+<main>
+  <div class="container" id="notes-root"></div>
+</main>
+
+  <footer class="site-footer">© <span id="year"></span> Personal Dashboard</footer>
+<script src="../shared/storage.js"></script>
+<script src="../shared/linker.js"></script>
+<script src="notes.js"></script>
+</body>
+</html>

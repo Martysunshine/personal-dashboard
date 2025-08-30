@@ -1,0 +1,265 @@
+/* @import url("../home/home.css"); - this line is invalid*/
+
+.task-controls{display:grid; grid-template-columns:1fr auto; gap:10px; margin:12px 0}
+input{
+  background:#0e1627; color:var(--text); border:1px solid #263349;
+  padding:10px 12px; border-radius:10px; outline:none;
+}
+button{
+  background:var(--accent); color:#031025; border:0; border-radius:10px;
+  padding:10px 14px; font-weight:700; cursor:pointer;
+}
+.list{list-style:none; display:grid; gap:8px}
+.list li{
+  display:flex; align-items:center; justify-content:space-between;
+  background:#111a2d; border:1px solid #263349; border-radius:10px;
+  padding:10px 12px; user-select:none;
+}
+.badge{
+  font-size:.8rem; padding:2px 8px; border-radius:999px;
+  border:1px solid #2a3957; color:var(--muted);
+}
+.done{opacity:.7; text-decoration:line-through}
+
+/* Tasks page tiny extras — relies on /shared/ui.css */
+.nl .task-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem }
+.nl .due{ font-size:.8rem; color:#aab6c5 }
+
+
+
+
+
+/* Task search bar size narrower */
+#q {
+  flex: 0 0 50%;   /* takes up only 50% of toolbar width */
+  max-width: 400px; /* optional: cap width so it doesn’t get huge */
+}
+
+
+
+
+
+
+/* Task filter buttons match column colors */
+#filterOpen {
+  background: rgba(216, 180, 254, 0.15);   /* pastel purple tint */
+  border: 1px solid rgba(216, 180, 254, 0.35);
+  color: #fff;
+}
+#filterOpen:hover { background: rgba(216, 180, 254, 0.25); }
+
+#filterProgress {
+  background: rgba(253,224,71,0.15);       /* pastel yellow tint */
+  border: 1px solid rgba(253,224,71,0.35);
+  color: #fff;
+}
+#filterProgress:hover { background: rgba(253,224,71,0.25); }
+
+#filterDone {
+  background: rgba(134,239,172,0.15);      /* pastel green tint */
+  border: 1px solid rgba(134,239,172,0.35);
+  color: #fff;
+}
+#filterDone:hover { background: rgba(134,239,172,0.25); }
+
+
+
+
+
+
+/* Bigger New Task button, flush with Kanban board */
+#newTaskBtn {
+  font-size: 1rem;        /* larger text */
+  padding: 12px 20px;     /* bigger hit area */
+  border-radius: 12px;    /* a bit rounder */
+  background: var(--accent);
+  color: #081425;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+
+/* remove extra gap below header so button sits closer to board */
+.nl .task-header {
+  margin-bottom: 0.5rem;  /* reduce space (was 1rem) */
+}
+
+
+
+
+
+
+
+
+/* Toolbar with two sides */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Left side: search + filter buttons inline */
+.left-tools {
+  display: flex;
+  gap: .5rem;
+  flex: 1;                /* takes remaining space */
+}
+
+#q {
+  flex: 0 0 50%;          /* shrink search bar */
+  max-width: 400px;
+}
+
+/* Right side: New Task button
+.right-tools #newTaskBtn {
+  font-size: 1.25rem;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #081425;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+} */
+
+
+
+/* --- New Task button: standout look + hover animation --- */
+.right-tools #newTaskBtn {
+  position: relative;
+  overflow: hidden;                          /* for the shimmer sweep */
+  font-size: 1.15rem;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(147,197,253,.45);   /* blue-300 border */
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%); /* accent → lighter accent */
+  color: #081425;                            /* readable on bright btn */
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 1px rgba(147,197,253,.15);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  cursor: pointer;
+  z-index: 0;                               /* for the shimmer stacking content (text is in the front) */
+}
+
+/* subtle shimmer highlight */
+.right-tools #newTaskBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: -150%;
+  background: linear-gradient(75deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.35) 50%,
+    rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  transition: left .55s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.right-tools #newTaskBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 0 1px rgba(147,197,253,.25);
+  filter: saturate(1.08);
+}
+.right-tools #newTaskBtn:hover::after {
+  left: 150%; /* run shimmer sweep */
+}
+
+.right-tools #newTaskBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 0 1px rgba(147,197,253,.25);
+}
+
+.right-tools #newTaskBtn:focus-visible {
+  outline: 2px solid #93c5fd;               /* light blue */
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .right-tools #newTaskBtn,
+  .right-tools #newTaskBtn::after {
+    transition: none;
+  }
+  .right-tools #newTaskBtn:hover {
+    transform: none;
+    filter: none;
+  }
+  .right-tools #newTaskBtn::after { display: none; }
+}
+
+
+/* Mobile responsiveness */
+/* Stack toolbar on narrow screens */
+@media (max-width: 600px) {
+  .toolbar { flex-wrap: wrap; gap: .6rem; }
+  .left-tools { flex: 1 1 100%; }
+  #q { flex: 1 1 100%; max-width: none; }   /* search full width */
+  .right-tools { flex: 1 1 100%; display: flex; justify-content: flex-end; }
+  #newTaskBtn { width: auto; }              /* or 100% if you prefer a full-width CTA */
+}
+
+/* Prevent toolbar from hugging cards on tiny screens */
+@media (max-width: 400px) {
+  .toolbar { gap: .5rem; }
+  .left-tools .btn { padding: 10px 12px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Empty-state hint for Kanban columns */
+.cards .empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  font-size: 0.95rem;
+  line-height: 1.3;
+  opacity: 0.85;
+
+  padding: 16px;
+  min-height: 84px;
+  border-radius: 12px;
+
+  /* subtle “glass” look */
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+
+  pointer-events: none;   /* not clickable */
+  user-select: none;
+}
+
+/* Hide the hint when the column actually has tasks */
+.cards.has-items .empty-state {
+  display: none;
+}

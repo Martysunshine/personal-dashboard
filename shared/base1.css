@@ -1,0 +1,85 @@
+/* Shared base intro style for all pages - a.k.a. the single source of truth for the background 🐸 */
+
+:root{
+  --bg:#0f172a;        /* slate-900 */
+  --panel:#111827;     /* gray-900 */
+  --text:#e5e7eb;      /* gray-200 */
+  --muted:#94a3b8;     /* slate-400 */
+  --accent:#60a5fa;    /* blue-400 */
+  --card:#1f2937;      /* gray-800 */
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+
+
+/* ensure html also paints the same gradient */
+html { 
+  background: linear-gradient(180deg, #0b1222, #0f172a);
+}
+
+
+
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+  background: linear-gradient(180deg,#0b1222,#0f172a);
+  color:var(--text);
+  min-height:100dvh;
+  display:flex; flex-direction:column;
+}
+
+/* Header + Navbar */
+.site-header{
+  background:var(--panel);
+  border-bottom:1px solid #0b1020;
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{font-weight:800; letter-spacing:.3px; font-size:1.05rem}
+.site-nav{display:flex; gap:10px; flex-wrap:wrap}
+.site-nav a{
+  color:var(--text); text-decoration:none; font-weight:600;
+  padding:8px 12px; border-radius:10px; opacity:.85;
+  transition:transform .15s ease, opacity .15s ease, background .15s ease;
+}
+.site-nav a:hover{opacity:1; transform:translateY(-1px); background:#0b1222}
+.site-nav a.active{background:var(--card); outline:1px solid #22304d}
+
+
+
+
+/* Layout helpers */
+.container{width:min(1100px,92%); margin:28px auto; display:grid; gap:18px}
+
+/* kill the transparent gap under the page body */
+main.container{
+  margin: 28px auto 0;      /* remove bottom margin */
+  padding-bottom: 28px;     /* keep the visual spacing, but paint it */
+  flex: 1 0 auto;           /* keeps sticky footer pattern happy */
+}
+
+main > :last-child { margin-bottom: 0; }
+
+
+
+
+.card{
+  background:var(--card); border:1px solid #263349; border-radius:var(--radius);
+  padding:20px 18px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.tiny{font-size:.8rem}
+
+/* Footer */
+.site-footer{
+  margin-top:auto; padding:18px 20px; text-align:center;
+  color:var(--muted); border-top:1px solid #0b1020; background:var(--panel);
+}
+
+/* Mobile */
+@media (max-width:600px){
+  .site-header{flex-direction:column; align-items:flex-start; gap:10px}
+}

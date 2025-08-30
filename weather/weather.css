@@ -1,0 +1,112 @@
+/* Weather page — minimal, matches your dark theme */
+
+/* a11y helper */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* Controls row */
+.weather-controls{
+  display:grid;
+  grid-template-columns:1fr auto auto auto auto;
+  gap:12px; align-items:center;
+  margin-bottom:14px;
+}
+
+/* Input */
+#city{
+  width:100%;
+  background:#0b1222;
+  color:var(--text);
+  border:1px solid #22304d;
+  border-radius:10px;
+  padding:10px 12px;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+#city::placeholder{color:var(--muted);opacity:.9}
+#city:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
+
+/* Buttons */
+.btn{
+  appearance:none; cursor:pointer;
+  border:1px solid #22304d; border-radius:10px;
+  padding:10px 14px; font-weight:700;
+  background:var(--accent); color:#081425;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+  opacity:.95; transition:transform .15s, opacity .15s, background .15s;
+}
+.btn:hover{opacity:1; transform:translateY(-1px)}
+.btn:disabled{opacity:.6; cursor:not-allowed}
+.btn-secondary{background:var(--card); color:var(--text); border:1px solid #263349}
+
+/* Small toggles */
+.units-switch,.remember{display:inline-flex;align-items:center;gap:8px;color:var(--muted);user-select:none}
+.units-switch input,.remember input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* Status + loading */
+.status{min-height:1.25rem;font-size:.95rem;color:var(--muted);margin-bottom:.25rem}
+.status.error{color:#ff8a8a}
+.results.hidden{display:none}
+.weather-controls.is-loading{cursor:progress}
+.weather-controls.is-loading .btn{pointer-events:none}
+
+/* Current weather card (uses your .card look) */
+.current .current-top{
+  display:flex;justify-content:space-between;align-items:center;gap:16px
+}
+.temp-wrap{display:flex;align-items:center;gap:12px}
+#current-icon{width:64px;height:64px;image-rendering:-webkit-optimize-contrast}
+.temp{font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.desc{text-transform:capitalize}
+.muted{color:var(--muted)}
+
+/* Current details grid */
+.details{
+  margin-top:12px;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 16px
+}
+.details dt{font-size:.8rem;color:var(--muted)}
+.details dd{font-weight:700}
+
+/* Forecast */
+.forecast-grid{
+  margin-top:6px;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px
+}
+.day{
+  background:var(--card); border:1px solid #263349;
+  border-radius:var(--radius); padding:12px;
+  display:grid; gap:8px; justify-items:center; text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.25)
+}
+.day .hi-lo{font-weight:700}
+.day .muted{font-size:.9rem}
+
+
+
+
+
+
+/* Responsive tweaks */
+@media (max-width:900px){.forecast-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){
+  .weather-controls{grid-template-columns:1fr 1fr 1fr}
+  .details{grid-template-columns:repeat(2,1fr)}
+  .forecast-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:420px){.weather-controls{grid-template-columns:1fr 1fr}}
+
+
+/* Mobile: design responsiveness */
+@media (max-width: 600px) {
+  .weather-controls {
+    grid-template-columns: 1fr 1fr; /* input + one control per cell */
+    row-gap: 10px;
+  }
+  #city { grid-column: 1 / -1; }    /* input spans full width on mobile */
+}
+
+/* OPTIONAL FOR WRAPPING
+.weather-controls .btn { min-width: 0; } */
+
