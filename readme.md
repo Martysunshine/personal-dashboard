@@ -1,7 +1,7 @@
 # Lvl 1 project Marty Sunshine 08/2025
 
 MVP
-
+```
 Final-Lv1-Project/
 ├─ index.html
 ├─ shared/
@@ -35,7 +35,7 @@ Final-Lv1-Project/
    ├─ contact.html
    ├─ contact.css
    └─ contact.js
-
+```
 
 # Personal Dashboard
 
