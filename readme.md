@@ -47,7 +47,7 @@ Track your to-dos and notes, get a dynamic welcome message and local weather—a
 ## 🧰 Tech Stack
 
 - **HTML**  
-- **CSS** (Flexbox & Grid) CSS is super cringe btw. thank god for libraries 🐸
+- **CSS** (Flexbox & Grid) CSS is 🐸, thank god for libraries
 - **Vanilla JavaScript**  
 - **OpenWeather API** (for weather widget)  
 - **LocalStorage** (for persisting tasks & notes)
